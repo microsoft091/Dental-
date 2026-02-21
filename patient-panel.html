@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Patient Panel | Diccion Cabral Dental Clinic</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=5.2" />
+  <style>
+    .patient-header {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+      margin-bottom: 2rem;
+      padding: 2rem;
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+    .profile-picture-container {
+      position: relative;
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 4px solid var(--teal-600);
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .profile-picture-container img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .profile-picture-container .upload-btn {
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      background: var(--teal-600);
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    }
+    .profile-picture-container .placeholder {
+      font-size: 3rem;
+      color: var(--muted);
+    }
+    .patient-info h2 {
+      margin: 0 0 0.5rem 0;
+      color: var(--teal-800);
+    }
+    .patient-info p {
+      color: var(--muted);
+      margin: 0.25rem 0;
+    }
+    .panel-section {
+      margin-bottom: 2rem;
+    }
+    .panel-section h3 {
+      color: var(--teal-800);
+      margin-bottom: 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid var(--line);
+    }
+    .health-answers {
+      display: grid;
+      gap: 0.75rem;
+    }
+    .health-item {
+      padding: 1rem;
+      background: var(--surface);
+      border-radius: 8px;
+      border-left: 4px solid var(--teal-600);
+    }
+    .health-item.question {
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 0.5rem;
+    }
+    .health-item.answer {
+      color: var(--muted);
+    }
+    .health-item.answer.yes {
+      color: #dc3545;
+      font-weight: 600;
+    }
+    .health-item.answer.no {
+      color: #28a745;
+    }
+    .appointments-list {
+      display: grid;
+      gap: 1rem;
+    }
+    .appointment-card {
+      padding: 1.5rem;
+      background: white;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .appointment-info h4 {
+      margin: 0 0 0.5rem 0;
+      color: var(--teal-800);
+    }
+    .appointment-info p {
+      margin: 0.25rem 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .status-badge {
+      padding: 0.5rem 1rem;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    .status-pending { background: #fff3cd; color: #856404; }
+    .status-confirmed { background: #d1ecf1; color: #0c5460; }
+    .status-completed { background: #d4edda; color: #155724; }
+    .status-cancelled { background: #f8d7da; color: #721c24; }
+    
+    .dental-chart {
+      background: white;
+      padding: 2rem;
+      border-radius: 16px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+    .chart-container {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    .chart-arch {
+      position: relative;
+    }
+    .chart-labels {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+      color: var(--teal-800);
+      font-size: 0.9rem;
+    }
+    .teeth-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 1rem;
+      background: var(--surface);
+      border-radius: 12px;
+    }
+    .tooth {
+      width: 40px;
+      height: 60px;
+      position: relative;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+    .tooth:hover {
+      transform: scale(1.1);
+    }
+    .tooth svg {
+      width: 100%;
+      height: 100%;
+    }
+    .tooth.removed {
+      opacity: 0.4;
+    }
+    .tooth.removed .tooth-crown {
+      fill: #ffc107;
+      stroke: #ff9800;
+      stroke-width: 2;
+    }
+    .tooth.removed .tooth-root {
+      stroke: #ff9800;
+      stroke-width: 2;
+      stroke-dasharray: 5,5;
+    }
+    .tooth-number {
+      position: absolute;
+      top: -20px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--teal-800);
+    }
+    .tooth-controls {
+      margin-top: 2rem;
+      padding: 1.5rem;
+      background: var(--surface);
+      border-radius: 12px;
+      text-align: center;
+    }
+    .tooth-controls button {
+      margin: 0 0.5rem;
+      padding: 0.75rem 1.5rem;
+    }
+    .notifications-list { display: grid; gap: 0.75rem; }
+    .notification-item {
+      padding: 1rem;
+      background: var(--surface);
+      border-radius: 8px;
+      border-left: 4px solid var(--teal-600);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+    .notification-item.unread { background: rgba(13, 148, 136, 0.08); }
+    .notification-item .title { font-weight: 600; margin-bottom: 0.25rem; }
+    .notification-item .message { font-size: 0.9rem; color: var(--muted); }
+    .notification-item .meta { font-size: 0.8rem; color: var(--muted); }
+    .appointment-actions { display: flex; gap: 0.5rem; margin-top: 0.5rem; flex-wrap: wrap; }
+    .appointment-actions .btn-sm { padding: 0.4rem 0.8rem; font-size: 0.85rem; }
+    .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.4); display: none; align-items: center; justify-content: center; z-index: 1000; }
+    .modal-overlay.show { display: flex; }
+    .modal { background: white; padding: 2rem; border-radius: 12px; max-width: 400px; width: 90%; }
+    .modal h3 { margin-top: 0; }
+    .modal label { display: block; margin-bottom: 0.5rem; }
+    .modal input { width: 100%; padding: 0.5rem; margin-bottom: 1rem; }
+    .modal-actions { display: flex; gap: 0.5rem; justify-content: flex-end; margin-top: 1rem; }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo-link">
+        <img src="assets/logo.png" alt="Diccion Cabral Dental Clinic" class="logo-img" />
+        <span class="logo-text">DICCION-CABRAL</span>
+      </a>
+      <nav class="nav">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="book-appointment.html" class="nav-link">Book Appointment</a>
+        <a href="patient-panel.html" class="nav-link active">My Panel</a>
+      </nav>
+      <div class="header-actions">
+        <span id="userInfo" class="user-info"></span>
+        <button type="button" id="logoutBtn" class="btn btn-ghost">Log Out</button>
+      </div>
+      <button type="button" id="menuToggle" class="menu-toggle" aria-label="Open menu"></button>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <section class="page-section">
+      <div class="container" style="max-width:1200px;">
+        <h1 class="page-title">Patient Panel</h1>
+
+        <!-- Profile Header -->
+        <div class="patient-header">
+          <div class="profile-picture-container">
+            <img id="profilePicture" src="" alt="Profile Picture" style="display:none;" />
+            <div class="placeholder" id="profilePlaceholder">👤</div>
+            <input type="file" id="profileUpload" accept="image/*" style="display:none;" />
+            <button type="button" class="upload-btn" onclick="document.getElementById('profileUpload').click()">📷</button>
+          </div>
+          <div class="patient-info">
+            <h2 id="patientName">Loading...</h2>
+            <p id="patientEmail"></p>
+            <p id="patientPhone"></p>
+            <p id="patientDOB"></p>
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:2rem;">
+          <!-- Health Questionnaire -->
+          <div class="panel panel-section">
+            <h3>Health Questionnaire</h3>
+            <div id="healthQuestionnaire" class="health-answers">
+              <p>Loading health questionnaire...</p>
+            </div>
+          </div>
+
+          <!-- Booking Status -->
+          <div class="panel panel-section">
+            <h3>Booking Status</h3>
+            <div id="appointmentsList" class="appointments-list">
+              <p>Loading appointments...</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Notifications -->
+        <div class="panel panel-section">
+          <h3>Notifications</h3>
+          <div id="notificationsList" class="notifications-list">
+            <p style="color:var(--muted);">Loading...</p>
+          </div>
+        </div>
+
+        <!-- Dental Chart -->
+        <div class="panel panel-section">
+          <h3>Dental Chart</h3>
+          <div class="dental-chart">
+            <div class="chart-container">
+              <!-- Upper Arch -->
+              <div class="chart-arch">
+                <div class="chart-labels">
+                  <span>RIGHT</span>
+                  <span>LEFT</span>
+                </div>
+                <div class="teeth-row" id="upperArch">
+                  <!-- Teeth 1-16 will be generated here -->
+                </div>
+              </div>
+
+              <!-- Lower Arch -->
+              <div class="chart-arch">
+                <div class="chart-labels">
+                  <span>RIGHT</span>
+                  <span>LEFT</span>
+                </div>
+                <div class="teeth-row" id="lowerArch">
+                  <!-- Teeth 17-32 will be generated here -->
+                </div>
+              </div>
+
+              <div class="tooth-controls">
+                <p style="margin-bottom:1rem; color:var(--muted);">Click on a tooth to mark it as removed</p>
+                <button type="button" class="btn btn-primary" id="saveTeeth">Save Changes</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Reschedule modal -->
+  <div id="rescheduleModal" class="modal-overlay">
+    <div class="modal">
+      <h3>Reschedule Appointment</h3>
+      <input type="hidden" id="rescheduleAppointmentId" />
+      <label>New date <input type="date" id="rescheduleDate" /></label>
+      <label>New time <input type="time" id="rescheduleTime" step="1800" /></label>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" id="rescheduleModalClose">Cancel</button>
+        <button type="button" class="btn btn-primary" id="rescheduleSubmit">Reschedule</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-copy">&copy; 2026 DICCION-CABRAL DENTAL CLINIC. All rights reserved.</div>
+  </footer>
+
+  <script src="script.js?v=5.2"></script>
+  <script src="patient-panel.js?v=1.0"></script>
+</body>
+</html>

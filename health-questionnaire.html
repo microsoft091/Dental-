@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Health Questionnaire | Diccion Cabral Dental Clinic</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=5.2" />
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo-link">
+        <img src="assets/logo.png" alt="Diccion Cabral Dental Clinic" class="logo-img" />
+        <span class="logo-text">DICCION-CABRAL</span>
+      </a>
+      <nav class="nav">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="services.html" class="nav-link">Services</a>
+        <a href="about.html" class="nav-link">About Us</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <span id="userInfo" class="user-info"></span>
+        <button type="button" id="logoutBtn" class="btn btn-ghost" style="display:none;">Log Out</button>
+      </div>
+      <button type="button" id="menuToggle" class="menu-toggle" aria-label="Open menu"></button>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <section class="page-section">
+      <div class="container" style="max-width:800px;">
+        <div class="panel">
+          <div style="display:flex; align-items:center; gap:1rem; margin-bottom:1.5rem;">
+            <div style="width:48px; height:48px; border-radius:50%; background:var(--teal-600); display:grid; place-items:center; font-size:1.5rem;">🦷</div>
+            <div>
+              <h1 class="page-title" style="margin:0;">M.C. Dental Clinic</h1>
+              <p style="margin:0; color:var(--muted); font-size:0.9rem;">Affordable • Professional • Caring</p>
+            </div>
+          </div>
+
+          <div style="background:#fff3cd; border-left:4px solid #ffc107; padding:1rem; margin-bottom:2rem; border-radius:4px;">
+            <p style="margin:0; font-weight:600; color:#856404;"><strong>If you answer yes to any of these questions please inform us ASAP.</strong></p>
+          </div>
+
+          <form id="healthForm" class="form-grid">
+            <div style="grid-column:1/-1; padding-bottom:1.5rem; border-bottom:1px solid var(--line);">
+              <p style="font-weight:600; margin-bottom:0.75rem;">1. Do you have fever or are you feeling feverish?</p>
+              <div style="display:flex; gap:2rem;">
+                <label style="display:flex; align-items:center; gap:0.5rem; cursor:pointer;">
+                  <input type="radio" name="fever" value="1" required />
+                  <span>Yes</span>
+                </label>
+                <label style="display:flex; align-items:center; gap:0.5rem; cursor:pointer;">
+                  <input type="radio" name="fever" value="0" required />
+                  <span>No</span>
+                </label>
+              </div>
+            </div>
+
+            <div style="grid-column:1/-1; padding:1.5rem 0; border-bottom:1px solid var(--line);">
+              <p style="font-weight:600; margin-bottom:0.75rem;">2. Do you have cough or shortness of breath? Do you have sore throat?</p>
+              <div style="display:flex; gap:2rem;">
+                <label style="display:flex; align-items:center; gap:0.5rem; cursor:pointer;">
+                  <input type="radio" name="cough_shortness_breath" value="1" required />
+                  <span>Yes</span>
+                </label>
+                <label style="display:flex; align-items:center; gap:0.5rem; cursor:pointer;">
+                  <input type="radio" name="cough_shortness_breath" value="0" required />
+                  <span>No</span>
+                </label>
+              </div>
+            </div>
+
+            <div style="grid-column:1/-1; padding:1.5rem 0; border-bottom:1px solid var(--line);">
+              <p style="font-weight:600; margin-bottom:0.75rem;">3. Do you have loss sense of taste or smell?</p>
+              <div style="display:flex; gap:2rem;">
+                <label style="display:flex; align-items:center; gap:0.5rem; cursor:pointer;">
+                  <input type="radio" name="loss_taste_smell" value="1" required />
+                  <span>Yes</span>
+                </label>
+                <label style="display:flex; align-items:center; gap:0.5rem; cursor:pointer;">
+                  <input type="radio" name="loss_taste_smell" value="0" required />
+                  <span>No</span>
+                </label>
+              </div>
+            </div>
+
+            <div style="grid-column:1/-1; padding:1.5rem 0; border-bottom:1px solid var(--line);">
+              <p style="font-weight:600; margin-bottom:0.75rem;">4. Have you had a positive for COVID-19 test for active virus in the past 10 days?</p>
+              <div style="display:flex; gap:2rem;">
+                <label style="display:flex; align-items:center; gap:0.5rem; cursor:pointer;">
+                  <input type="radio" name="covid_positive_10days" value="1" required />
+                  <span>Yes</span>
+                </label>
+                <label style="display:flex; align-items:center; gap:0.5rem; cursor:pointer;">
+                  <input type="radio" name="covid_positive_10days" value="0" required />
+                  <span>No</span>
+                </label>
+              </div>
+            </div>
+
+            <div style="grid-column:1/-1; padding:1.5rem 0;">
+              <p style="font-weight:600; margin-bottom:0.75rem;">5. Have you been around anyone else with these symptoms in the last 14 days? Are you living with them?</p>
+              <div style="display:flex; gap:2rem;">
+                <label style="display:flex; align-items:center; gap:0.5rem; cursor:pointer;">
+                  <input type="radio" name="around_symptoms_14days" value="1" required />
+                  <span>Yes</span>
+                </label>
+                <label style="display:flex; align-items:center; gap:0.5rem; cursor:pointer;">
+                  <input type="radio" name="around_symptoms_14days" value="0" required />
+                  <span>No</span>
+                </label>
+              </div>
+            </div>
+
+            <div style="grid-column:1/-1; margin-top:2rem;">
+              <button type="submit" class="btn btn-primary">Submit Health Questionnaire</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-copy">&copy; 2026 DICCION-CABRAL DENTAL CLINIC. All rights reserved.</div>
+  </footer>
+
+  <script src="script.js?v=5.2"></script>
+  <script>
+    // Check auth
+    fetch('auth.php')
+      .then(r => r.json())
+      .then(data => {
+        if (!data.authenticated) {
+          window.location.href = 'login.html';
+        }
+      });
+
+    document.getElementById('healthForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const formData = new FormData(e.target);
+      const data = {
+        action: 'submit_questionnaire',
+        fever: formData.get('fever') === '1',
+        cough_shortness_breath: formData.get('cough_shortness_breath') === '1',
+        loss_taste_smell: formData.get('loss_taste_smell') === '1',
+        covid_positive_10days: formData.get('covid_positive_10days') === '1',
+        around_symptoms_14days: formData.get('around_symptoms_14days') === '1'
+      };
+
+      const res = await fetch('api.php', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify(data)
+      });
+
+      const result = await res.json();
+      if (result.success) {
+        window.location.href = 'book-appointment.html';
+      } else {
+        alert(result.message || 'Failed to submit questionnaire');
+      }
+    });
+  </script>
+</body>
+</html>

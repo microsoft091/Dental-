@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Log In | Diccion Cabral Dental Clinic</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=5.2" />
+  <style>
+    .auth-container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: calc(100vh - 200px);
+      padding: 2rem 0;
+    }
+    .auth-card {
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 20px 60px rgba(15, 117, 133, 0.15);
+      padding: 3rem;
+      max-width: 480px;
+      width: 100%;
+      animation: fadeInUp 0.8s ease-out;
+    }
+    .auth-header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+    .auth-header h1 {
+      font-size: 2rem;
+      color: var(--teal-800);
+      margin-bottom: 0.5rem;
+    }
+    .auth-header p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .form-grid label {
+      display: block;
+      margin-bottom: 1rem;
+    }
+    .form-grid input {
+      margin-top: 0.5rem;
+      transition: all 0.3s ease;
+    }
+    .form-grid input:focus {
+      outline: none;
+      border-color: var(--teal-600);
+      box-shadow: 0 0 0 3px rgba(26, 177, 197, 0.1);
+    }
+    .btn-primary {
+      width: 100%;
+      padding: 1rem;
+      font-size: 1rem;
+      margin-top: 0.5rem;
+      transition: all 0.3s ease;
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(26, 177, 197, 0.3);
+    }
+    .password-wrap {
+      position: relative;
+      display: block;
+      margin-top: 0.5rem;
+    }
+    .password-wrap input {
+      padding-right: 3rem;
+      margin-top: 0;
+    }
+    .password-wrap .toggle-password {
+      position: absolute;
+      right: 0.5rem;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      padding: 0.35rem;
+      cursor: pointer;
+      color: var(--muted);
+      font-size: 0.85rem;
+      border-radius: 6px;
+      transition: color 0.2s ease, background 0.2s ease;
+    }
+    .password-wrap .toggle-password:hover {
+      color: var(--teal-600);
+      background: var(--surface);
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo-link">
+        <img src="assets/logo.png" alt="Diccion Cabral Dental Clinic" class="logo-img" />
+        <span class="logo-text">DICCION-CABRAL</span>
+      </a>
+      <nav class="nav"><a href="index.html" class="nav-link">Home</a><a href="services.html" class="nav-link">Services</a><a href="about.html" class="nav-link">About Us</a></nav>
+      <div class="header-actions"><a href="login.html" class="btn btn-outline">Log In</a><a href="signup.html" class="btn btn-ghost">Sign Up</a></div>
+      <button type="button" id="menuToggle" class="menu-toggle" aria-label="Open menu" aria-controls="navMobile" aria-expanded="false"></button>
+    </div>
+    <div id="navMobile" class="container nav-mobile"><a href="index.html" class="nav-link">Home</a><a href="services.html" class="nav-link">Services</a><a href="about.html" class="nav-link">About Us</a><a href="login.html" class="nav-link">Log In</a><a href="signup.html" class="nav-link">Sign Up</a></div>
+  </header>
+
+  <main class="page-main">
+    <div class="auth-container">
+      <div class="auth-card">
+        <div class="auth-header">
+          <h1>Log In</h1>
+          <p>Patients, clinic staff, and admin users with existing accounts can log in here.</p>
+        </div>
+        <form id="loginForm" class="form-grid">
+          <label>
+            Email
+            <input type="email" name="email" id="email" required placeholder="your.email@example.com" />
+          </label>
+          <label>
+            Password
+            <div class="password-wrap">
+              <input type="password" name="password" id="password" required placeholder="Enter your password" />
+              <button type="button" class="toggle-password" id="loginTogglePassword" aria-label="Show password">Show</button>
+            </div>
+          </label>
+          <div id="loginError" style="color:#dc3545; display:none; padding:0.75rem; background:#fee; border-radius:8px; margin-bottom:1rem;"></div>
+          <button class="btn btn-primary" type="submit">Log In</button>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer"><div class="footer-copy">&copy; 2026 DICCION-CABRAL DENTAL CLINIC. All rights reserved.</div></footer>
+  <script src="script.js?v=5.2"></script>
+  <script>
+    (function() {
+      var input = document.getElementById('password');
+      var btn = document.getElementById('loginTogglePassword');
+      if (input && btn) {
+        btn.addEventListener('click', function() {
+          var isPassword = input.type === 'password';
+          input.type = isPassword ? 'text' : 'password';
+          btn.textContent = isPassword ? 'Hide' : 'Show';
+          btn.setAttribute('aria-label', isPassword ? 'Hide password' : 'Show password');
+        });
+      }
+    })();
+  </script>
+  <script>
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const formData = new FormData(e.target);
+      const redirect = new URLSearchParams(window.location.search).get('redirect') || 'dashboard.html';
+      
+      const res = await fetch('auth.php', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+        body: new URLSearchParams({
+          action: 'login',
+          email: formData.get('email'),
+          password: formData.get('password'),
+          redirect: redirect
+        })
+      });
+      
+      const data = await res.json();
+      if (data.success) {
+        window.location.href = data.redirect;
+      } else {
+        document.getElementById('loginError').textContent = data.message || 'Login failed';
+        document.getElementById('loginError').style.display = 'block';
+      }
+    });
+  </script>
+</body>
+</html>

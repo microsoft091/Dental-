@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Panel | Diccion Cabral Dental Clinic</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=5.2" />
+  <style>
+    .admin-nav { display: flex; gap: 1rem; margin-bottom: 2rem; border-bottom: 2px solid var(--line); }
+    .admin-nav button { background: none; border: none; padding: 1rem 1.5rem; cursor: pointer; font-weight: 600; color: var(--muted); border-bottom: 2px solid transparent; margin-bottom: -2px; }
+    .admin-nav button.active { color: var(--teal-700); border-bottom-color: var(--teal-600); }
+    .admin-section { display: none; }
+    .admin-section.active { display: block; }
+    .status-badge { display: inline-block; padding: 0.25rem 0.75rem; border-radius: 12px; font-size: 0.85rem; font-weight: 600; }
+    .status-pending { background: #fff3cd; color: #856404; }
+    .status-confirmed { background: #d1ecf1; color: #0c5460; }
+    .status-completed { background: #d4edda; color: #155724; }
+    .status-cancelled { background: #f8d7da; color: #721c24; }
+    .status-no_show { background: #e2e3e5; color: #383d41; }
+    table { width: 100%; border-collapse: collapse; }
+    table th, table td { padding: 0.75rem; text-align: left; border-bottom: 1px solid var(--line); }
+    table th { font-weight: 600; background: var(--surface); }
+    .btn-sm { padding: 0.4rem 0.8rem; font-size: 0.85rem; }
+    .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.4); display: flex; align-items: center; justify-content: center; z-index: 1000; }
+    .modal-overlay.hide { display: none; }
+    .modal { background: white; padding: 2rem; border-radius: 12px; }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo-link">
+        <img src="assets/logo.png" alt="Diccion Cabral Dental Clinic" class="logo-img" />
+        <span class="logo-text">DICCION-CABRAL</span>
+      </a>
+      <nav class="nav">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="admin.html" class="nav-link active">Admin</a>
+      </nav>
+      <div class="header-actions">
+        <span id="userInfo" class="user-info"></span>
+        <button type="button" id="logoutBtn" class="btn btn-ghost">Log Out</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <section class="page-section">
+      <div class="container" style="max-width:1400px;">
+        <h1 class="page-title">Admin Panel</h1>
+        <p class="page-sub">Manage bookings, patients, and clinic settings.</p>
+
+        <div class="admin-nav">
+          <button class="active" data-section="bookings">Bookings</button>
+          <button data-section="patients">Patients</button>
+          <button data-section="reports">Reports</button>
+          <button data-section="availability">Availability</button>
+          <button data-section="users" id="navUsers" style="display:none;">Users</button>
+          <button data-section="audit" id="navAudit" style="display:none;">Audit Log</button>
+          <button data-section="settings">Settings</button>
+        </div>
+
+        <!-- Bookings Section -->
+        <div id="bookings" class="admin-section active">
+          <div class="panel">
+            <h2 style="margin-bottom:1rem;">All Appointments</h2>
+            <div id="appointmentsTable"></div>
+          </div>
+        </div>
+
+        <!-- Patients Section -->
+        <div id="patients" class="admin-section">
+          <div class="panel">
+            <h2 style="margin-bottom:1rem;">Patient Management</h2>
+            <div id="patientsTable"></div>
+          </div>
+        </div>
+
+        <!-- Reports Section -->
+        <div id="reports" class="admin-section">
+          <div class="panel">
+            <h2 style="margin-bottom:1rem;">Reports</h2>
+            <div class="report-tabs" style="margin-bottom:1rem;">
+              <button type="button" class="btn btn-ghost report-tab active" data-report="daily">Daily</button>
+              <button type="button" class="btn btn-ghost report-tab" data-report="weekly">Weekly</button>
+              <button type="button" class="btn btn-ghost report-tab" data-report="trends">Trends</button>
+            </div>
+            <div id="reportDaily" class="report-panel">
+              <label>Date <input type="date" id="reportDate" /></label>
+              <button type="button" class="btn btn-primary" id="loadDailyReport">Load</button>
+              <div id="dailyReportContent" style="margin-top:1rem;"></div>
+            </div>
+            <div id="reportWeekly" class="report-panel" style="display:none;">
+              <label>Start <input type="date" id="reportStart" /></label>
+              <label>End <input type="date" id="reportEnd" /></label>
+              <button type="button" class="btn btn-primary" id="loadWeeklyReport">Load</button>
+              <div id="weeklyReportContent" style="margin-top:1rem;"></div>
+            </div>
+            <div id="reportTrends" class="report-panel" style="display:none;">
+              <label>Last <input type="number" id="reportDays" value="30" min="7" /> days</label>
+              <button type="button" class="btn btn-primary" id="loadTrendsReport">Load</button>
+              <div id="trendsReportContent" style="margin-top:1rem;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Availability Section -->
+        <div id="availability" class="admin-section">
+          <div class="panel">
+            <h2 style="margin-bottom:1rem;">Manage Availability</h2>
+            <form id="availabilityForm" style="max-width:600px;">
+              <label>Date<input type="date" id="availDate" required /></label>
+              <label>Max Patients<input type="number" id="maxPatients" value="10" min="1" required /></label>
+              <label>Available Time Slots (one per line, format: HH:MM)<textarea id="timeSlots" rows="10" placeholder="09:00&#10;09:30&#10;10:00&#10;10:30&#10;11:00&#10;14:00&#10;14:30&#10;15:00&#10;15:30&#10;16:00&#10;16:30&#10;17:00&#10;17:30" required></textarea></label>
+              <label style="display:flex; align-items:center; gap:0.5rem;">
+                <input type="checkbox" id="isAvailable" checked />
+                <span>Available</span>
+              </label>
+              <button type="submit" class="btn btn-primary">Save Availability</button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Users Section (admin only) -->
+        <div id="users" class="admin-section">
+          <div class="panel">
+            <h2 style="margin-bottom:1rem;">User Management</h2>
+            <p class="page-sub" style="margin-bottom:1rem;">Create dentist or staff accounts.</p>
+            <form id="createUserForm" style="max-width:500px; margin-bottom:2rem;">
+              <label>Email <input type="email" id="newUserEmail" required /></label>
+              <label>Password <input type="password" id="newUserPassword" required /></label>
+              <label>Full Name <input type="text" id="newUserName" required /></label>
+              <label>Role <select id="newUserRole"><option value="staff">Staff</option><option value="dentist">Dentist</option></select></label>
+              <button type="submit" class="btn btn-primary">Create User</button>
+            </form>
+            <div id="usersTable"></div>
+          </div>
+        </div>
+
+        <!-- Audit Log (admin only) -->
+        <div id="audit" class="admin-section">
+          <div class="panel">
+            <h2 style="margin-bottom:1rem;">Audit Log</h2>
+            <p class="page-sub" style="margin-bottom:1rem;">Recent actions. Optional filters: entity, date range.</p>
+            <div style="margin-bottom:1rem; display:flex; gap:0.5rem; flex-wrap:wrap;">
+              <label>Entity <input type="text" id="auditEntity" placeholder="e.g. appointment" /></label>
+              <label>From <input type="date" id="auditFrom" /></label>
+              <label>To <input type="date" id="auditTo" /></label>
+              <button type="button" class="btn btn-primary" id="loadAuditLog">Load</button>
+            </div>
+            <div id="auditLogContent"></div>
+          </div>
+        </div>
+
+        <!-- Patient profile modal (treatments) -->
+        <div id="patientProfileModal" class="modal-overlay hide">
+          <div class="modal" style="max-width:700px; max-height:90vh; overflow:auto;">
+            <h3 id="profileModalTitle">Patient Profile</h3>
+            <div id="profileModalContent">Loading...</div>
+            <div style="margin-top:1rem;">
+              <h4>Add treatment record</h4>
+              <form id="addTreatmentForm">
+                <input type="hidden" id="treatmentPatientId" />
+                <label>Date <input type="date" id="treatmentDate" /></label>
+                <label>Procedure name <input type="text" id="treatmentProcedureName" placeholder="e.g. Filling" /></label>
+                <label>Tooth/area <input type="text" id="treatmentToothArea" placeholder="e.g. #14" /></label>
+                <label>Notes <textarea id="treatmentNotes" rows="2"></textarea></label>
+                <button type="submit" class="btn btn-primary">Add record</button>
+              </form>
+            </div>
+            <button type="button" class="btn btn-ghost" style="margin-top:1rem;" id="closeProfileModal">Close</button>
+          </div>
+        </div>
+
+        <!-- Settings Section -->
+        <div id="settings" class="admin-section">
+          <div class="panel">
+            <h2 style="margin-bottom:1rem;">Clinic Settings</h2>
+            <p>Settings management coming soon...</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-copy">&copy; 2026 DICCION-CABRAL DENTAL CLINIC. All rights reserved.</div>
+  </footer>
+
+  <script src="script.js?v=5.2"></script>
+  <script src="admin.js?v=1.0"></script>
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Diccion Cabral Dental Clinic</title>
+  <meta name="description" content="Diccion Cabral Dental Clinic appointment and patient profile management website." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=5.2" />
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo-link" aria-label="Diccion Cabral Dental Clinic home">
+        <img src="assets/logo.png" alt="Diccion Cabral Dental Clinic" class="logo-img" />
+        <span class="logo-text">DICCION-CABRAL</span>
+      </a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="index.html" class="nav-link active">Home</a>
+        <a href="services.html" class="nav-link">Services</a>
+        <a href="about.html" class="nav-link">About Us</a>
+      </nav>
+      <div class="header-actions">
+        <a href="login.html" class="btn btn-outline">Log In</a>
+        <a href="signup.html" class="btn btn-ghost">Sign Up</a>
+      </div>
+      <button type="button" id="menuToggle" class="menu-toggle" aria-label="Open menu" aria-controls="navMobile" aria-expanded="false"></button>
+    </div>
+    <div id="navMobile" class="container nav-mobile" aria-label="Mobile navigation">
+      <a href="index.html" class="nav-link active">Home</a>
+      <a href="services.html" class="nav-link">Services</a>
+      <a href="about.html" class="nav-link">About Us</a>
+      <a href="login.html" class="nav-link">Log In</a>
+      <a href="signup.html" class="nav-link">Sign Up</a>
+    </div>
+  </header>
+
+  <main class="home-surface">
+    <section class="hero">
+      <div class="container hero-inner">
+        <div>
+          <h1 class="hero-title">SAVE YOUR TEETH</h1>
+        <span class="hero-with">With</span>
+        <span class="hero-smile">Bright Smile</span>
+          <p class="hero-description">Get in touch to schedule your consultation today.</p>
+          <div class="hero-actions">
+            <a href="#" id="bookAppointmentBtn" class="btn btn-primary">Book Appointment</a>
+            <a href="services.html" class="btn btn-secondary">View Services</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="why">
+      <div class="container">
+        <h2>Why Choose Us</h2>
+        <p>We combine experience, comfort, and modern dental care for every patient.</p>
+        <div class="features">
+          <article class="feature">
+            <div class="feature-icon">🦷</div>
+            <h3>Trusted Dental Experts</h3>
+            <p>Licensed and skilled dentists dedicated to quality care.</p>
+          </article>
+          <article class="feature">
+            <div class="feature-icon">🏥</div>
+            <h3>Complete Dental Solutions</h3>
+            <p>From checkups to treatment plans, all services in one clinic.</p>
+          </article>
+          <article class="feature">
+            <div class="feature-icon">📅</div>
+            <h3>Fast & Easy Scheduling</h3>
+            <p>Book and manage appointments quickly with less waiting.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <h3>DICCION CABRAL DENTAL CLINIC</h3>
+        <p>General Dentistry, Aesthetic, Orthodontics and Implants.</p>
+      </div>
+      <div>
+        <h3>QUICK LINKS</h3>
+        <a href="index.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="about.html">About Us</a>
+      </div>
+      <div>
+        <h3>CONTACT US</h3>
+        <p>Email: maricielmd@gmail.com</p>
+        <p>Phone: 0977 250 1707</p>
+        <p>Hours: Mon-Sat 8AM-8PM</p>
+      </div>
+    </div>
+    <div class="footer-copy">&copy; 2026 DICCION-CABRAL DENTAL CLINIC. All rights reserved.</div>
+  </footer>
+
+  <script src="script.js?v=5.2"></script>
+  <script>
+    document.getElementById('bookAppointmentBtn').addEventListener('click', async (e) => {
+      e.preventDefault();
+      const res = await fetch('api.php?action=check_auth');
+      const data = await res.json();
+      if (data.authenticated) {
+        window.location.href = 'book-appointment.html';
+      } else {
+        window.location.href = 'login.html?redirect=book-appointment.html';
+      }
+    });
+  </script>
+</body>
+</html>

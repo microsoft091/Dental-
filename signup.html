@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign Up | Diccion Cabral Dental Clinic</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=5.2" />
+  <style>
+    .auth-container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: calc(100vh - 200px);
+      padding: 2rem 0;
+    }
+    .auth-card {
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 20px 60px rgba(15, 117, 133, 0.15);
+      padding: 3rem;
+      max-width: 600px;
+      width: 100%;
+      animation: fadeInUp 0.8s ease-out;
+    }
+    .auth-header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+    .auth-header h1 {
+      font-size: 2rem;
+      color: var(--teal-800);
+      margin-bottom: 0.5rem;
+    }
+    .auth-header p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .form-grid label {
+      display: block;
+      margin-bottom: 1rem;
+    }
+    .form-grid input {
+      margin-top: 0.5rem;
+      transition: all 0.3s ease;
+    }
+    .form-grid input:focus {
+      outline: none;
+      border-color: var(--teal-600);
+      box-shadow: 0 0 0 3px rgba(26, 177, 197, 0.1);
+    }
+    .btn-primary {
+      width: 100%;
+      padding: 1rem;
+      font-size: 1rem;
+      margin-top: 0.5rem;
+      transition: all 0.3s ease;
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(26, 177, 197, 0.3);
+    }
+    /* Custom date picker – matches site teal UI */
+    .dob-picker-wrap { position: relative; margin-bottom: 1rem; }
+    .dob-picker-wrap label { display: block; margin-bottom: 0.5rem; }
+    .dob-display {
+      width: 100%;
+      padding: 0.65rem .72rem;
+      border: 1px solid #bad7de;
+      border-radius: 10px;
+      font: inherit;
+      background: #fff;
+      cursor: pointer;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+      color: var(--ink);
+    }
+    .dob-display:hover { border-color: var(--teal-600); }
+    .dob-display:focus { outline: none; border-color: var(--teal-600); box-shadow: 0 0 0 3px rgba(26, 177, 197, 0.12); }
+    .dob-display::placeholder { color: var(--muted); }
+    .custom-date-dropdown {
+      position: absolute;
+      left: 0;
+      top: 100%;
+      margin-top: 0.35rem;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      box-shadow: 0 12px 32px rgba(15, 117, 133, 0.2);
+      padding: 1rem;
+      z-index: 100;
+      min-width: 280px;
+      animation: scaleIn 0.2s ease-out;
+    }
+    .custom-date-dropdown .cal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid var(--teal-600);
+      color: var(--teal-800);
+      font-weight: 700;
+      font-size: 1rem;
+    }
+    .custom-date-dropdown .cal-nav {
+      background: var(--surface);
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1.1rem;
+      color: var(--teal-700);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+    }
+    .custom-date-dropdown .cal-nav:hover {
+      background: var(--teal-600);
+      color: #fff;
+      transform: scale(1.05);
+    }
+    .custom-date-dropdown .cal-weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 2px;
+      margin-bottom: 0.5rem;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-align: center;
+    }
+    .custom-date-dropdown .cal-days {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+    }
+    .custom-date-dropdown .cal-day {
+      aspect-ratio: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      border-radius: 10px;
+      cursor: pointer;
+      color: var(--ink);
+      transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+    }
+    .custom-date-dropdown .cal-day:hover:not(.other-month):not(.disabled) {
+      background: var(--surface);
+      color: var(--teal-700);
+      transform: scale(1.08);
+    }
+    .custom-date-dropdown .cal-day.selected {
+      background: var(--teal-600);
+      color: #fff;
+      font-weight: 700;
+    }
+    .custom-date-dropdown .cal-day.today { border: 2px solid var(--teal-600); font-weight: 600; }
+    .custom-date-dropdown .cal-day.other-month { color: var(--line); }
+    .custom-date-dropdown .cal-day.disabled { color: #ccc; cursor: not-allowed; }
+    .custom-date-dropdown .cal-actions {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: 0.75rem;
+      padding-top: 0.5rem;
+      border-top: 1px solid var(--line);
+    }
+    .custom-date-dropdown .cal-actions button {
+      flex: 1;
+      padding: 0.5rem;
+      border: none;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+    }
+    .custom-date-dropdown .cal-actions .btn-today {
+      background: var(--surface);
+      color: var(--teal-700);
+    }
+    .custom-date-dropdown .cal-actions .btn-today:hover {
+      background: var(--teal-600);
+      color: #fff;
+      transform: translateY(-1px);
+    }
+    .custom-date-dropdown .cal-actions .btn-clear {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--line);
+    }
+    .custom-date-dropdown .cal-actions .btn-clear:hover {
+      border-color: var(--teal-600);
+      color: var(--teal-700);
+      transform: translateY(-1px);
+    }
+    .password-wrap {
+      position: relative;
+      display: block;
+      margin-top: 0.5rem;
+    }
+    .password-wrap input {
+      padding-right: 3rem;
+      margin-top: 0;
+    }
+    .password-wrap .toggle-password {
+      position: absolute;
+      right: 0.5rem;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      padding: 0.35rem;
+      cursor: pointer;
+      color: var(--muted);
+      font-size: 0.85rem;
+      border-radius: 6px;
+      transition: color 0.2s ease, background 0.2s ease;
+    }
+    .password-wrap .toggle-password:hover {
+      color: var(--teal-600);
+      background: var(--surface);
+    }
+    .password-mismatch { border-color: #dc3545 !important; box-shadow: 0 0 0 2px rgba(220, 53, 69, 0.2); }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo-link">
+        <img src="assets/logo.png" alt="Diccion Cabral Dental Clinic" class="logo-img" />
+        <span class="logo-text">DICCION-CABRAL</span>
+      </a>
+      <nav class="nav"><a href="index.html" class="nav-link">Home</a><a href="services.html" class="nav-link">Services</a><a href="about.html" class="nav-link">About Us</a></nav>
+      <div class="header-actions"><a href="login.html" class="btn btn-outline">Log In</a><a href="signup.html" class="btn btn-ghost">Sign Up</a></div>
+      <button type="button" id="menuToggle" class="menu-toggle" aria-label="Open menu" aria-controls="navMobile" aria-expanded="false"></button>
+    </div>
+    <div id="navMobile" class="container nav-mobile"><a href="index.html" class="nav-link">Home</a><a href="services.html" class="nav-link">Services</a><a href="about.html" class="nav-link">About Us</a><a href="login.html" class="nav-link">Log In</a><a href="signup.html" class="nav-link">Sign Up</a></div>
+  </header>
+
+  <main class="page-main">
+    <div class="auth-container">
+      <div class="auth-card">
+        <div class="auth-header">
+          <h1>Sign Up</h1>
+          <p>Patients without accounts can create one here.</p>
+        </div>
+        <form id="signupForm" class="form-grid">
+          <label>
+            Full Name
+            <input type="text" name="full_name" required placeholder="John Doe" />
+          </label>
+          <label>
+            Email
+            <input type="email" name="email" required placeholder="your.email@example.com" />
+          </label>
+          <label>
+            Phone Number
+            <input type="tel" name="phone" required placeholder="0977 123 4567" />
+          </label>
+          <div class="dob-picker-wrap">
+            <label for="dobDisplay">Date of Birth</label>
+            <input type="text" id="dobDisplay" class="dob-display" readonly placeholder="Select date" aria-label="Date of birth" />
+            <input type="hidden" name="date_of_birth" id="date_of_birth" required />
+            <div id="customDateDropdown" class="custom-date-dropdown" style="display: none;" role="dialog" aria-label="Choose date of birth">
+              <div class="cal-header">
+                <button type="button" class="cal-nav" id="calPrev" aria-label="Previous month">‹</button>
+                <span id="calMonthYear"></span>
+                <button type="button" class="cal-nav" id="calNext" aria-label="Next month">›</button>
+              </div>
+              <div class="cal-weekdays">
+                <span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span>
+              </div>
+              <div id="calDays" class="cal-days"></div>
+              <div class="cal-actions">
+                <button type="button" class="btn-today" id="calToday">Today</button>
+                <button type="button" class="btn-clear" id="calClear">Clear</button>
+              </div>
+            </div>
+          </div>
+          <label>
+            Create Password
+            <div class="password-wrap">
+              <input type="password" name="password" id="signupPassword" minlength="8" required placeholder="Minimum 8 characters" />
+              <button type="button" class="toggle-password" id="signupTogglePassword" aria-label="Show password">Show</button>
+            </div>
+          </label>
+          <label>
+            Re-enter Password
+            <div class="password-wrap">
+              <input type="password" id="signupPasswordConfirm" required placeholder="Re-enter your password" />
+              <button type="button" class="toggle-password" id="signupTogglePasswordConfirm" aria-label="Show password">Show</button>
+            </div>
+            <span id="passwordMismatchMsg" style="display:none; color:#dc3545; font-size:0.85rem; margin-top:0.35rem;">Passwords do not match.</span>
+          </label>
+          <div id="signupError" style="color:#dc3545; display:none; padding:0.75rem; background:#fee; border-radius:8px; margin-bottom:1rem;"></div>
+          <button class="btn btn-primary" type="submit">Sign Up</button>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer"><div class="footer-copy">&copy; 2026 DICCION-CABRAL DENTAL CLINIC. All rights reserved.</div></footer>
+  <script src="script.js?v=5.2"></script>
+  <script>
+    (function() {
+      var dropdown = document.getElementById('customDateDropdown');
+      var display = document.getElementById('dobDisplay');
+      var hidden = document.getElementById('date_of_birth');
+      var calDays = document.getElementById('calDays');
+      var calMonthYear = document.getElementById('calMonthYear');
+      var viewDate = new Date();
+      var selectedDate = null;
+
+      function formatYMD(d) {
+        var y = d.getFullYear(), m = (d.getMonth() + 1), day = d.getDate();
+        return y + '-' + (m < 10 ? '0' : '') + m + '-' + (day < 10 ? '0' : '') + day;
+      }
+      function formatDisplay(d) {
+        return d.toLocaleDateString('en-PH', { year: 'numeric', month: 'long', day: 'numeric' });
+      }
+
+      function renderCalendar() {
+        var y = viewDate.getFullYear(), m = viewDate.getMonth();
+        calMonthYear.textContent = viewDate.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+        var first = new Date(y, m, 1);
+        var last = new Date(y, m + 1, 0);
+        var start = new Date(first);
+        start.setDate(start.getDate() - start.getDay());
+        var today = new Date();
+        today.setHours(0, 0, 0, 0);
+        var html = '';
+        for (var i = 0; i < 42; i++) {
+          var d = new Date(start);
+          d.setDate(start.getDate() + i);
+          var isOther = d.getMonth() !== m;
+          var isFuture = d > today;
+          var isSelected = selectedDate && formatYMD(d) === formatYMD(selectedDate);
+          var isToday = formatYMD(d) === formatYMD(today);
+          var cls = 'cal-day';
+          if (isOther) cls += ' other-month';
+          if (isFuture) cls += ' disabled';
+          if (isSelected) cls += ' selected';
+          if (isToday && !isSelected) cls += ' today';
+          var dayNum = d.getDate();
+          if (isFuture) {
+            html += '<span class="' + cls + '">' + dayNum + '</span>';
+          } else {
+            html += '<button type="button" class="' + cls + '" data-date="' + formatYMD(d) + '">' + dayNum + '</button>';
+          }
+        }
+        calDays.innerHTML = html;
+        calDays.querySelectorAll('button[data-date]').forEach(function(btn) {
+          btn.addEventListener('click', function() {
+            var d = btn.dataset.date;
+            hidden.value = d;
+            selectedDate = new Date(d + 'T12:00:00');
+            display.value = formatDisplay(selectedDate);
+            display.placeholder = '';
+            dropdown.style.display = 'none';
+          });
+        });
+      }
+
+      display.addEventListener('click', function() {
+        var open = dropdown.style.display === 'block';
+        dropdown.style.display = open ? 'none' : 'block';
+        if (!open) renderCalendar();
+      });
+
+      document.getElementById('calPrev').addEventListener('click', function() {
+        viewDate.setMonth(viewDate.getMonth() - 1);
+        renderCalendar();
+      });
+      document.getElementById('calNext').addEventListener('click', function() {
+        viewDate.setMonth(viewDate.getMonth() + 1);
+        renderCalendar();
+      });
+      document.getElementById('calToday').addEventListener('click', function() {
+        var t = new Date();
+        t.setHours(0, 0, 0, 0);
+        hidden.value = formatYMD(t);
+        selectedDate = t;
+        display.value = formatDisplay(t);
+        display.placeholder = '';
+        viewDate = new Date(t);
+        dropdown.style.display = 'none';
+      });
+      document.getElementById('calClear').addEventListener('click', function() {
+        hidden.value = '';
+        selectedDate = null;
+        display.value = '';
+        display.placeholder = 'Select date';
+        dropdown.style.display = 'none';
+      });
+
+      document.addEventListener('click', function(e) {
+        if (dropdown.style.display === 'block' && !dropdown.contains(e.target) && e.target !== display) {
+          dropdown.style.display = 'none';
+        }
+      });
+    })();
+  </script>
+  <script>
+    (function() {
+      var pwd = document.getElementById('signupPassword');
+      var pwdConfirm = document.getElementById('signupPasswordConfirm');
+      var btnPwd = document.getElementById('signupTogglePassword');
+      var btnConfirm = document.getElementById('signupTogglePasswordConfirm');
+      var mismatchMsg = document.getElementById('passwordMismatchMsg');
+      function toggle(input, btn) {
+        if (!input || !btn) return;
+        btn.addEventListener('click', function() {
+          var isPassword = input.type === 'password';
+          input.type = isPassword ? 'text' : 'password';
+          btn.textContent = isPassword ? 'Hide' : 'Show';
+          btn.setAttribute('aria-label', isPassword ? 'Hide password' : 'Show password');
+        });
+      }
+      toggle(pwd, btnPwd);
+      toggle(pwdConfirm, btnConfirm);
+      function checkMatch() {
+        if (!pwdConfirm.value) { pwdConfirm.classList.remove('password-mismatch'); mismatchMsg.style.display = 'none'; return; }
+        if (pwd.value !== pwdConfirm.value) {
+          pwdConfirm.classList.add('password-mismatch');
+          mismatchMsg.style.display = 'block';
+        } else {
+          pwdConfirm.classList.remove('password-mismatch');
+          mismatchMsg.style.display = 'none';
+        }
+      }
+      if (pwd) pwd.addEventListener('input', checkMatch);
+      if (pwdConfirm) pwdConfirm.addEventListener('input', checkMatch);
+    })();
+  </script>
+  <script>
+    document.getElementById('signupForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      var pwd = document.getElementById('signupPassword');
+      var pwdConfirm = document.getElementById('signupPasswordConfirm');
+      var mismatchMsg = document.getElementById('passwordMismatchMsg');
+      var errEl = document.getElementById('signupError');
+      if (pwd.value !== pwdConfirm.value) {
+        pwdConfirm.classList.add('password-mismatch');
+        mismatchMsg.style.display = 'block';
+        errEl.textContent = 'Passwords do not match. Please re-enter to confirm.';
+        errEl.style.display = 'block';
+        return;
+      }
+      pwdConfirm.classList.remove('password-mismatch');
+      mismatchMsg.style.display = 'none';
+      errEl.style.display = 'none';
+      const formData = new FormData(e.target);
+      
+      const res = await fetch('auth.php', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+        body: new URLSearchParams({
+          action: 'signup',
+          full_name: formData.get('full_name'),
+          email: formData.get('email'),
+          phone: formData.get('phone'),
+          date_of_birth: formData.get('date_of_birth'),
+          password: formData.get('password')
+        })
+      });
+      
+      const data = await res.json();
+      if (data.success) {
+        window.location.href = data.redirect;
+      } else {
+        document.getElementById('signupError').textContent = data.message || 'Registration failed';
+        document.getElementById('signupError').style.display = 'block';
+      }
+    });
+  </script>
+</body>
+</html>

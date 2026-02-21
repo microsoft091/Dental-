@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Book Appointment | Diccion Cabral Dental Clinic</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=5.2" />
+  <style>
+    .calendar-container { background: white; border-radius: 8px; padding: 1.5rem; margin-bottom: 2rem; }
+    .calendar-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+    .calendar-nav-btn { background: var(--teal-600); color: white; border: none; width: 36px; height: 36px; border-radius: 50%; cursor: pointer; font-size: 1.2rem; }
+    .calendar-nav-btn:hover { background: var(--teal-700); }
+    .calendar-month { font-weight: 700; font-size: 1.1rem; }
+    .calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 0.5rem; }
+    .calendar-day { padding: 0.75rem; text-align: center; border-radius: 4px; cursor: pointer; border: 1px solid transparent; }
+    .calendar-day:hover { background: var(--surface); }
+    .calendar-day.disabled { color: var(--muted); cursor: not-allowed; opacity: 0.4; }
+    .calendar-day.selected { background: var(--teal-600); color: white; }
+    .calendar-day.today { border-color: var(--teal-600); font-weight: 600; }
+    .time-slots { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 0.75rem; margin-top: 1rem; }
+    .time-slot { padding: 0.75rem; border: 2px solid var(--line); border-radius: 6px; cursor: pointer; text-align: center; background: white; }
+    .time-slot:hover { border-color: var(--teal-600); }
+    .time-slot.selected { background: var(--teal-600); color: white; border-color: var(--teal-600); }
+    .time-slot.disabled { opacity: 0.4; cursor: not-allowed; }
+    .procedure-select { margin-bottom: 2rem; }
+    .procedure-option { padding: 1rem; border: 2px solid var(--line); border-radius: 6px; margin-bottom: 0.75rem; cursor: pointer; }
+    .procedure-option:hover { border-color: var(--teal-600); }
+    .procedure-option.selected { background: var(--surface); border-color: var(--teal-600); }
+    .procedure-name { font-weight: 600; margin-bottom: 0.25rem; }
+    .procedure-desc { font-size: 0.9rem; color: var(--muted); }
+    .procedure-fee { margin-top: 0.5rem; color: var(--teal-700); font-weight: 600; }
+    .recommended-slots { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 0.75rem; }
+    .rec-slot { padding: 0.75rem 1rem; border: 2px solid var(--teal-500); border-radius: 8px; background: var(--surface); cursor: pointer; text-align: left; }
+    .rec-slot:hover { border-color: var(--teal-600); background: rgba(13, 148, 136, 0.08); }
+    .rec-slot .rec-date { font-weight: 600; color: var(--teal-700); }
+    .rec-slot .rec-time { font-size: 1rem; margin-top: 0.25rem; }
+    .rec-slot .rec-reasons { font-size: 0.8rem; color: var(--muted); margin-top: 0.5rem; }
+    .rec-slot.selected { border-color: var(--teal-600); background: rgba(13, 148, 136, 0.15); }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo-link">
+        <img src="assets/logo.png" alt="Diccion Cabral Dental Clinic" class="logo-img" />
+        <span class="logo-text">DICCION-CABRAL</span>
+      </a>
+      <nav class="nav">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="services.html" class="nav-link">Services</a>
+        <a href="about.html" class="nav-link">About Us</a>
+      </nav>
+      <div class="header-actions">
+        <span id="userInfo" class="user-info"></span>
+        <button type="button" id="logoutBtn" class="btn btn-ghost" style="display:none;">Log Out</button>
+      </div>
+      <button type="button" id="menuToggle" class="menu-toggle" aria-label="Open menu"></button>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <section class="page-section">
+      <div class="container" style="max-width:1000px;">
+        <h1 class="page-title">Book Appointment</h1>
+        <p class="page-sub">Select a date, time, and procedure for your appointment.</p>
+
+        <div class="panel">
+          <div class="procedure-select">
+            <h2 style="margin-bottom:1rem;">Select Procedure</h2>
+            <div id="proceduresList"></div>
+          </div>
+
+          <div id="recommendedSlotsContainer" style="display:none; margin-bottom:2rem;">
+            <h2 style="margin-bottom:0.75rem;">Recommended for you</h2>
+            <p class="page-sub" style="margin-bottom:1rem;">AI-suggested slots based on your history and preferences.</p>
+            <div class="recommended-slots" id="recommendedSlots"></div>
+          </div>
+
+          <div class="calendar-container">
+            <div class="calendar-header">
+              <button type="button" class="calendar-nav-btn" id="prevMonth">‹</button>
+              <span class="calendar-month" id="currentMonth"></span>
+              <button type="button" class="calendar-nav-btn" id="nextMonth">›</button>
+            </div>
+            <div class="calendar-grid" id="weekdays"></div>
+            <div class="calendar-grid" id="calendarDays"></div>
+          </div>
+
+          <div id="timeSlotsContainer" style="display:none;">
+            <h2 style="margin-bottom:1rem;">Available Time Slots</h2>
+            <div class="time-slots" id="timeSlots"></div>
+          </div>
+
+          <div style="margin-top:2rem; text-align:center;">
+            <button type="button" class="btn btn-primary" id="proceedBooking" style="padding:1rem 3rem; font-size:1.1rem; display:none;">Proceed Booking</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-copy">&copy; 2026 DICCION-CABRAL DENTAL CLINIC. All rights reserved.</div>
+  </footer>
+
+  <script src="script.js?v=5.2"></script>
+  <script src="booking.js?v=1.0"></script>
+</body>
+</html>
